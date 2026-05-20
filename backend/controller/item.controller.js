@@ -4,7 +4,7 @@ import uploadOnCloudinary from "../utils/cloudinary.js";
 
 export const createItem = async (req, res) => {
   try {
-    const { name, category, foodType, price,description, shopId } = req.body; // shopId add kiya
+    const { name, category, foodType, price, description, shopId } = req.body; // shopId add kiya
     const userId = req?.user?.id;
 
     let image;
@@ -90,5 +90,3 @@ export const removeItem = async (req, res) => {
     return res.status(500).json({ message: "Remove item error", error });
   }
 };
-
-// get item by id controller for edit help

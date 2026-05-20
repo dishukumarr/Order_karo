@@ -2,65 +2,67 @@ import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
-// Auth  Pages
+// Auth Pages
 import Signup from "./pages/auth/Signup";
 import Login from "./pages/auth/Login";
 import ForgetPassword from "./pages/auth/ForgetPassword";
 
-
-//App Pages
+// App Pages
 import Home from "./pages/auth/Home";
 
-//Shop Pages
+// Shop Pages
 import MyShops from "./pages/shop/MyShops";
 import CreateShop from "./pages/shop/CreateShop";
 import EditShop from "./pages/shop/EditShop";
 import ShopDetails from "./pages/shop/ShopDetails";
 
-//Item Pages
+// Item Pages
 import CreateItem from "./pages/item/CreateItem";
 import EditItem from "./pages/item/EditItem";
 
-//order page
+// Orders Page
 import Orders from "./pages/orders/Orders";
 
- 
-//orderhistory
+// OrderHistory Page
 import OrderHistory from "./pages/orders/OrderHistory";
 
-//outlet Page
- 
+// Outlet Page
 import HelpCenter from "./pages/outlet/HelpCenter";
-
-
 
 // Routes
 import PublicRoute from "./routes/PublicRoute";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import OwnerRoute from "./routes/OwnerRoutes";
 
-//custom hooks
+// Hooks
 import useGetCurrentUser from "./hooks/useGetCurrentUser";
 import useGetCity from "./hooks/useGetCity";
 import useGetMyShop from "./hooks/useGetMyShop";
 
 import OwnerDashboard from "./components/OwnerDashboard";
- 
+import useGetShopInMyCity from "./hooks/useGetShopInMyCity";
+
+// Restaurant Page
+import RestaurantPage from "./pages/outlet/RestaurantPage";
+
+// Cart Page
+import CartPage from "./pages/cart/CartPage";
 
 const App = () => {
-  useGetCity();
   useGetCurrentUser();
+  useGetCity();
   useGetMyShop();
+  useGetShopInMyCity();
   const loading = useSelector((state) => state.user.loading);
 
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-orange-600 text-xl font-bold"> Loading...</p>
+        <p className="text-orange-600 text-xl font-bold">Loading...</p>
       </div>
     );
   }
-  
+
   return (
     <Routes>
       {/* Public Routes */}
@@ -70,22 +72,23 @@ const App = () => {
         <Route path="/forget-password" element={<ForgetPassword />} />
       </Route>
 
-       {/* Protected Routes */}
+      {/* Protected Routes */}
       <Route element={<ProtectedRoute />}>
-          <Route path="/" element={<Home />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/restaurant/:restaurantId" element={<RestaurantPage />} />
+        <Route path="/cart" element={<CartPage />} />
 
-         {/* Owner Only Routes */}
+        {/* Owner Only Routes */}
         <Route element={<OwnerRoute />}>
-          <Route element={<OwnerDashboard />}>
+          <Route path="/dashboard" element={<OwnerDashboard />}>
             {/* Dashboard pages */}
             <Route path="/dashboard/create-shop" element={<CreateShop />} />
             <Route path="/dashboard/orders" element={<Orders />} />
-            <Route path="/dashboard/my-shops"  element={<MyShops />} />
-            <Route path="/dashboard/shop/:shopId" element = {<ShopDetails/>}/>
+            <Route path="/dashboard/my-shops" element={<MyShops />} />
+            <Route path="/dashboard/shop/:shopId" element={<ShopDetails />} />
             <Route path="/dashboard/order-history" element={<OrderHistory />} />
             <Route path="/dashboard/help" element={<HelpCenter />} />
 
-         
             <Route path="/dashboard/edit-shop/:shopId" element={<EditShop />} />
             <Route path="/dashboard/create-item" element={<CreateItem />} />
             <Route path="/dashboard/edit-item/:itemId" element={<EditItem />} />
@@ -103,7 +106,3 @@ const App = () => {
 };
 
 export default App;
-
-
-
- 
